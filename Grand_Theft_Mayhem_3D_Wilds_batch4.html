@@ -5273,7 +5273,14 @@ function ensureGameWorld() {
   populateCityVehicles();
   populateCivilians();
   applyRenderDistance();
-  updateWorldCulling(true);
+  updateWorldCulling(true);  // Set the correct starting position in Downtown
+  player.x = 0;
+  player.y = 0;
+  player.z = 4;
+  player.vy = 0;
+  player.yaw = 0;
+  player.pitch = 0.05;
+  currentZone = "city";
   gameStarted = true;
 }
 
