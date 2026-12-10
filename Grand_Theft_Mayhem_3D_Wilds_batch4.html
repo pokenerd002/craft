@@ -11720,6 +11720,39 @@ function b3Build() {
       for (const o of [-2.9, 2.9]) bx(yelM, mid, 0.01, o, len, 0.02, 0.22);
     }
     wall(c.h, c.f - 7.3, c.a - 0.3, c.b + 0.3, 1, c.c); wall(c.h, c.f + 7.3, c.a - 0.3, c.b + 0.3, -1, c.c);
+        // ===== SUBWAY VISUAL UPGRADE =====
+
+    // Heavy industrial ceiling pipes
+    for (const side of [-1, 1]) {
+      bx(steelM, mid, 6.65, side * 5.8, len, 0.16, 0.16);
+      bx(mat(0x343d49, 0.65, 0.7), mid, 6.38, side * 5.8, len, 0.12, 0.12);
+    }
+
+    // Metal ceiling support beams
+    for (let t = c.a + 12; t < c.b; t += 24) {
+      bx(steelM, t, 6.85, 0, 0.22, 0.28, 12.4);
+
+      // Brighter overhead LED lighting
+      bx(lightM, t, 7.08, 0, 3.2, 0.08, 1.4);
+
+      // Small industrial ceiling fixtures
+      bx(mat(0x343d49, 0.5, 0.7), t, 6.98, 0, 3.5, 0.12, 1.7);
+    }
+
+    // Yellow tactile warning strips beside the tracks
+    for (const side of [-1, 1]) {
+      bx(yelM, mid, 0.10, side * 3.25, len, 0.06, 0.32);
+
+      // Raised warning markers
+      for (let t = c.a + 1; t < c.b; t += 1.8) {
+        bx(yelM, t, 0.14, side * 3.25, 0.24, 0.04, 0.24);
+      }
+    }
+
+    // Dark metal trim along the tunnel walls
+    for (const side of [-1, 1]) {
+      bx(steelM, mid, 5.9, side * 7.0, len, 0.18, 0.16);
+    }
     // wall adverts
     const ads = [["VIOLET COLA\nTASTE THE VOLT", "#5f3dc4"], ["DOOMSDAY INSURANCE\nWE'LL PAY… EVENTUALLY", "#c92a2a"], ["METRO LINE 1\nCLOCKWISE LOOP", "#0b4f6c"], ["LOS METROPOLIS BANK\nYOUR CASH, OUR VAULT", "#2b8a3e"],
       ["STAY OFF THE TRACKS\nTRAINS DON'T BRAKE", "#e67700"], ["BIGFOOT BURGERS\nOPEN ALL NIGHT", "#862e9c"]];
@@ -11738,6 +11771,36 @@ function b3Build() {
   sBox(s, steelM, X(0), 2.4, 0, 0.3, 2.4, 0.3);
   sSign(s, "DOWNTOWN CENTRAL\nMETRO HUB", "#0b4f6c", "#ffffff", X(0), 3.6, 1.7, 5.2, 1.6, 0, 640, 200); sSign(s, "DOWNTOWN CENTRAL\nMETRO HUB", "#0b4f6c", "#ffffff", X(0), 3.6, -1.7, 5.2, 1.6, Math.PI, 640, 200);
   for (const [bx2, bz2] of [[-15, -4], [-15, 4], [15, -4], [15, 4]]) { sBox(s, benchM, X(bx2), 0.45, bz2, 0.8, 0.12, 2.4); sBox(s, steelM, X(bx2), 0.2, bz2, 0.7, 0.4, 2.2); }
+  // ===== CENTRAL STATION DECORATIONS =====
+
+// Ticket machines
+for (const x of [-7, -3, 3, 7]) {
+  sBox(s, mat(0x202b38, 0.55, 0.65),
+    X(x), 1.1, -12, 1.1, 2.2, 0.65);
+
+  // Machine screens
+  sBox(s, basicMat(0x38bdf8),
+    X(x), 1.45, -11.65, 0.72, 0.55, 0.035);
+
+  // Ticket slots
+  sBox(s, mat(0x858e99),
+    X(x), 0.75, -11.62, 0.35, 0.08, 0.04);
+}
+
+// Digital departure information board
+sBox(s, mat(0x101820),
+  X(0), 5.1, -15.5, 12, 2.1, 0.3);
+
+sSign(s,
+  "METRO DEPARTURES\\nNORTH  ·  EAST  ·  SOUTH  ·  WEST",
+  "#101820", "#38bdf8",
+  X(0), 5.1, -15.3, 10.8, 1.5, 0, 1024, 256);
+
+// Additional station lighting
+for (const x of [-15, -5, 5, 15]) {
+  sBox(s, basicMat(0xffe8a3),
+    X(x), 6.95, 0, 2.4, 0.12, 2.4);
+}
   // station pads + signs
   const wallSign = { north: [0, -246.95, 0, 0], east: [246.95, 0, -Math.PI / 2, 1], south: [0, 246.95, Math.PI, 0], west: [-246.95, 0, Math.PI / 2, 1], hub: [-6.95, 0, Math.PI / 2, 1] };
   for (const st of B3_ST) {
@@ -11752,8 +11815,38 @@ function b3Build() {
     const g = new THREE.Group(), cars = [], body = mat(bodyCol, 0.5, 0.4), win = basicMat(0x1c2a3a), stripe = basicMat(0xe03131), dk = mat(0x15171a, 0.9);
     for (let i = 0; i < 4; i++) {
       const c = new THREE.Group(), add = (m, sx, sy, sz, y, z = 0) => { const q = new THREE.Mesh(unitBoxGeo, m); q.scale.set(sx, sy, sz); q.position.set(0, y, z); c.add(q); return q; };
-      add(body, 2.6, 3.1, 10.6, 2.1); add(win, 2.64, 0.9, 8.6, 2.7); add(stripe, 2.66, 0.25, 10.62, 1.45); add(dk, 2.2, 0.5, 9, 0.5);
-      if (i === 0) { for (const sx of [-0.8, 0.8]) { const l = new THREE.Mesh(unitBoxGeo, lightM); l.scale.set(0.4, 0.3, 0.1); l.position.set(sx, 1.6, -5.32); c.add(l); } }
+// Main train body
+add(body, 2.6, 3.1, 10.6, 2.1);
+
+// Large dark panoramic windows
+add(win, 2.64, 1.15, 8.8, 2.85);
+
+// Colored exterior stripe
+add(stripe, 2.67, 0.32, 10.65, 1.35);
+
+// Lower reinforced chassis
+add(dk, 2.3, 0.65, 9.4, 0.48);
+
+// Roof equipment
+add(dk, 1.5, 0.16, 3.2, 3.75);
+
+// Interior-looking window divider details
+for (const z of [-3.1, 0, 3.1]) {
+  add(dk, 0.045, 0.95, 0.08, 2.85, z);
+}
+
+// Front headlights
+if (i === 0) {
+  for (const x of [-0.8, 0.8]) {
+    const headlight = new THREE.Mesh(
+      unitBoxGeo,
+      basicMat(0xfff1b8)
+    );
+    headlight.scale.set(0.45, 0.4, 0.12);
+    headlight.position.set(x, 1.7, -5.36);
+    c.add(headlight);
+  }
+}
       g.add(c); cars.push(c);
     }
     b3.group.add(g); return { g, cars, dir, s: dir > 0 ? 40 : 960, speed: 15 };
